@@ -1,3 +1,5 @@
+const fs = require("fs");
+const path = require("path");
 const express = require("express");
 const mongoose = require("mongoose");
 const app = express();
@@ -17,11 +19,31 @@ app.use(
   })
 );
 
-mongoose.connect(
-  "mongodb+srv://ashar:ashar@cluster0.7op2yre.mongodb.net/support?retryWrites=true&w=majority"
-);
+// Read MONGODB_URI from the environment, or from .env.local in the bioverse
+// root (the same file the frontend reads), so no credentials live in the code.
+const envFile = path.join(__dirname, "..", ".env.local");
+if (
+  !process.env.MONGODB_URI &&
+  fs.existsSync(envFile) &&
+  typeof process.loadEnvFile === "function"
+) {
+  process.loadEnvFile(envFile);
+}
 
-console.log("Mongoose/MongoDB is connected");
+if (!process.env.MONGODB_URI) {
+  console.error(
+    'Missing MONGODB_URI. Add it to .env.local in the bioverse root (see .env.example) or set it in the environment.'
+  );
+  process.exit(1);
+}
+
+mongoose
+  .connect(process.env.MONGODB_URI)
+  .then(() => console.log("Mongoose/MongoDB is connected"))
+  .catch((err) => {
+    console.error("Could not connect to MongoDB:", err.message);
+    process.exit(1);
+  });
 
 const Ticket = mongoose.model("Ticket", {
   name: String,
