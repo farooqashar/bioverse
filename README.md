@@ -3,7 +3,7 @@
 Steps: 
 1. Clone via `git clone https://github.com/farooqashar/bioverse.git`
 2. CD into bioverse
-3. Create a new file in the `bioverse` root directory called `.env.local`. Add the following into the file: `MONGODB_URI="mongodb+srv://ashar:ashar@cluster0.7op2yre.mongodb.net/support?retryWrites=true&w=majority"`
+3. Create a new file in the `bioverse` root directory called `.env.local`. Add the following into the file: `MONGODB_URI="<your MongoDB Atlas connection string>"` (see `.env.example`). Both the frontend and the backend read it from there; the backend needs Node 20.12 or newer to load the file, or you can set `MONGODB_URI` in your shell instead.
 4. Run `yarn install` (installing frontend packages)
 5. cd into `backend`
 6. Run `npm install` (installing backend packages)
